@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>หนังสือแจ้งเตือนการละเมิดและระงับข้อพิพาท</title>
+    <style>
+        body { font-family: 'Sarabun', sans-serif; background-color: #111; color: #eee; margin: 0; padding: 20px; line-height: 1.6; }
+        .container { max-width: 700px; margin: 0 auto; background: #222; padding: 30px; border: 1px solid #444; border-top: 5px solid #d9534f; box-shadow: 0 0 20px rgba(0,0,0,0.8); }
+        h1 { color: #d9534f; font-size: 22px; text-align: center; border-bottom: 1px solid #444; padding-bottom: 10px; }
+        .greeting { font-size: 20px; color: #fff; text-align: center; margin-bottom: 15px; font-weight: bold; }
+        .timer-box { text-align: center; background: #d9534f; color: #fff; padding: 10px; font-size: 24px; font-weight: bold; margin-bottom: 20px; }
+        .section-title { font-size: 18px; color: #f0ad4e; margin-top: 25px; border-bottom: 1px dashed #666; padding-bottom: 5px; }
+        .evidence-box img { width: 100%; border: 1px solid #555; margin-top: 10px; }
+        .law-box { background: #333; padding: 15px; border-left: 4px solid #d9534f; margin-top: 15px; font-size: 14px; }
+        .video-box iframe { width: 100%; height: 315px; margin-top: 15px; border: none; }
+        .option-card { border: 1px solid #555; padding: 15px; margin-top: 15px; background: #1a1a1a; cursor: pointer; transition: 0.3s; }
+        .option-card:hover { border-color: #f0ad4e; background: #2a2a2a; }
+        .btn-submit { display: block; width: 100%; padding: 15px; background: #d9534f; color: #fff; border: none; font-size: 18px; font-weight: bold; cursor: pointer; margin-top: 25px; }
+        .btn-submit:hover { background: #c9302c; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>⚠️ หนังสือบอกกล่าวทวงถามและแจ้งระงับข้อพิพาท</h1>
+    
+    <!-- ทักทายระบุตัวตน -->
+    <div class="greeting">สวัสดี คุณ [ใส่ชื่อ-นามสกุล ผู้กระทำผิด]</div>
+    
+    <!-- นาฬิกากดดัน -->
+    <div class="timer-box" id="countdownTimer">เวลาคงเหลือ: 06 วัน 23:59:59</div>
+
+    <!-- 1. หลักฐานการกระทำผิด -->
+    <div class="section-title">1. หลักฐานการกระทำความผิดของท่าน</div>
+    <div class="evidence-box">
+        <p>ระบบได้บันทึกร่องรอยดิจิทัล (Digital Footprint) ของท่านไว้สมบูรณ์แล้ว ไม่ว่าท่านจะลบโพสต์ไปแล้วหรือไม่ก็ตาม:</p>
+        <!-- ใส่ URL รูปภาพหลักฐานที่ฝากไว้บน GitHub หรือเว็บฝากรูป -->
+        <img src="URL_รูปภาพหลักฐานแคปหน้าจอของคนนี้.jpg" alt="หลักฐานการคอมเมนต์">
+    </div>
+
+    <!-- 2. ข้อกฎหมายและบทลงโทษจริง -->
+    <div class="section-title">2. ฐานความผิดและบทลงโทษทางกฎหมาย</div>
+    <div class="law-box">
+        <strong>🔴 ความผิดฐานหมิ่นประมาทโดยการโฆษณา (ป.อ. มาตรา 328)</strong><br>
+        โทษจำคุกสูงสุด 2 ปี ปรับไม่เกิน 200,000 บาท (ต่อ 1 กรรม)<br><br>
+        <strong>🔴 ความผิดตาม พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล (PDPA)</strong><br>
+        โทษปรับทางปกครองสูงสุด 5,000,000 บาท และต้องชดใช้ค่าเสียหายทางแพ่งเชิงลงโทษสูงสุด 2 เท่าของความเสียหายจริง
+    </div>
+
+    <!-- 3. วิดีโออธิบายก่อนกด -->
+    <div class="section-title">3. คำชี้แจงและแนวทางแก้ไข (กรุณารับชมก่อนตัดสินใจ)</div>
+    <div class="video-box">
+        <!-- ใส่ลิงก์วิดีโอ YouTube ของคุณที่อธิบายข้อเสนอ -->
+        <iframe src="https://www.youtube.com/embed/รหัสวิดีโอของคุณ" allowfullscreen></iframe>
+    </div>
+
+    <!-- 4. ทางเลือกยุติข้อพิพาท -->
+    <div class="section-title">4. เลือกข้อเสนอเพื่อยุติการดำเนินคดี (ก่อนเวลาสิ้นสุด)</div>
+    <div id="options-section">
+        <label class="option-card" style="display:block;">
+            <input type="radio" name="option" value="1">
+            <strong>ทางเลือกที่ 1: ชำระ 50,000 บาท</strong> (ไม่ต้องขอโทษ ยุติข้อพิพาทและประวัติอาชญากรรมทันที)
+        </label>
+        <label class="option-card" style="display:block;">
+            <input type="radio" name="option" value="2">
+            <strong>ทางเลือกที่ 2: ชำระ 25,000 บาท</strong> (โพสต์ขออภัยสาธารณะ + แชร์นวัตกรรม 1 คลิป)
+        </label>
+        <label class="option-card" style="display:block;">
+            <input type="radio" name="option" value="3">
+            <strong>ทางเลือกที่ 3: ชำระ 10,000 บาท</strong> (โพสต์ขออภัยสาธารณะ + แลกกรรมโดยแชร์นวัตกรรมวันละ 3 โพสต์ เป็นเวลา 2 วัน)
+        </label>
+    </div>
+
+    <button class="btn-submit" onclick="alert('ระบบบันทึกการเลือกของท่านแล้ว กรุณาดำเนินการตามขั้นตอนต่อไป')">ยืนยันทางเลือกและดำเนินการ</button>
+
+</div>
+
+<script>
+    // นาฬิกานับถอยหลัง 7 วัน
+    let timeInSecs = 7 * 24 * 60 * 60; 
+    function updateTimer() {
+        if (timeInSecs <= 0) {
+            document.getElementById("countdownTimer").innerHTML = "หมดเวลารับข้อเสนอ เตรียมตัวรับหมายศาล";
+            document.getElementById("options-section").style.display = "none";
+            return;
+        }
+        let d = Math.floor(timeInSecs / 86400);
+        let h = Math.floor((timeInSecs % 86400) / 3600);
+        let m = Math.floor((timeInSecs % 3600) / 60);
+        let s = Math.floor(timeInSecs % 60);
+        document.getElementById("countdownTimer").innerHTML = `เวลาคงเหลือ: 0${d} วัน ${h < 10 ? '0'+h : h}:${m < 10 ? '0'+m : m}:${s < 10 ? '0'+s : s}`;
+        timeInSecs--;
+    }
+    setInterval(updateTimer, 1000);
+    updateTimer();
+</script>
+
+</body>
+</html>
