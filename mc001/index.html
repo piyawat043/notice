@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ระบบตรวจสอบและแจ้งเตือนการละเมิด</title>
+    <style>
+        body { font-family: 'Sarabun', sans-serif; background-color: #111; color: #eee; margin: 0; padding: 20px; }
+        
+        /* สไตล์สำหรับหน้าจอ Login */
+        .login-container { max-width: 400px; margin: 100px auto; background: #222; padding: 30px; border-radius: 8px; border-top: 5px solid #d9534f; box-shadow: 0 0 20px rgba(0,0,0,0.8); text-align: center; }
+        .login-container h2 { color: #d9534f; margin-bottom: 20px; }
+        .login-input { width: 90%; padding: 12px; margin-bottom: 15px; border: 1px solid #555; background: #333; color: #fff; border-radius: 4px; font-size: 16px; text-align: center; }
+        .btn-login { width: 100%; padding: 12px; background: #d9534f; color: #fff; border: none; border-radius: 4px; font-size: 16px; cursor: pointer; font-weight: bold; }
+        .btn-login:hover { background: #c9302c; }
+        .error-text { color: #f0ad4e; margin-top: 10px; display: none; font-size: 14px; }
+
+        /* สไตล์โครงสร้างเว็บหลัก (แบบย่อเพื่อให้เห็นภาพ) */
+        .main-container { max-width: 800px; background: #222; padding: 30px; border-radius: 8px; border-top: 5px solid #d9534f; margin: 0 auto; box-shadow: 0 0 20px rgba(0,0,0,0.8); }
+        .header { text-align: center; color: #d9534f; border-bottom: 2px solid #444; padding-bottom: 10px; }
+        .data-box { background: #333; padding: 15px; margin: 15px 0; border-left: 5px solid #0275d8; }
+    </style>
+</head>
+<body>
+
+    <!-- 1. ส่วนหน้าจอเข้าสู่ระบบ (แสดงตอนเริ่มต้น) -->
+    <div id="login-screen" class="login-container">
+        <h2>🔒 ยืนยันรหัสผ่านเพื่อเข้าถึงเอกสาร</h2>
+        <p style="font-size: 14px; color: #aaa; margin-bottom: 20px;">กรุณากรอกรหัสอ้างอิงที่ได้รับจากจดหมาย</p>
+        <input type="password" id="passwordInput" class="login-input" placeholder="ใส่รหัสผ่านที่นี่...">
+        <button class="btn-login" onclick="verifyPassword()">เข้าสู่ระบบ</button>
+        <div id="login-error" class="error-text">รหัสผ่านไม่ถูกต้อง โปรดตรวจสอบอีกครั้ง</div>
+    </div>
+
+    <!-- 2. ส่วนเนื้อหาหนังสือแจ้งเตือน (ถูกซ่อนไว้ตอนแรก) -->
+    <div id="main-content" class="main-container" style="display: none;">
+        <h1 class="header">⚠️ หนังสือบอกกล่าวทวงถามและแจ้งระงับข้อพิพาท</h1>
+        
+        <div class="data-box">
+            <p><strong>สวัสดี คุณ:</strong> <span id="display-name">กำลังโหลด...</span></p>
+            <p><strong>บัญชีที่กระทำผิด:</strong> <span id="display-fb-name">กำลังโหลด...</span></p>
+            <p><strong>สถานะความเกี่ยวข้อง:</strong> <span id="display-status" style="color: #f0ad4e;">กำลังโหลด...</span></p>
+        </div>
+        
+        <!-- คุณสามารถนำโค้ด HTML ส่วนการแสดงผลหลักฐานและข้อกฎหมายจากขั้นตอนก่อนๆ มาวางแทรกตรงนี้ได้เลยครับ -->
+    </div>
+
+    <script>
+        // ฟังก์ชันอ่านชื่อโฟลเดอร์จาก URL
+        function getFolderName() {
+            const path = window.location.pathname;
+            // แยก path ด้วยเครื่องหมาย / และเอาค่าที่ว่างหรือชื่อไฟล์ index.html ออก
+            const segments = path.split('/').filter(segment => segment !== '' && segment !== 'index.html');
+            
+            // คืนค่าชื่อโฟลเดอร์สุดท้าย (ถ้าไม่มีให้ใช้ค่าเริ่มต้นเป็น mc001 สำหรับทดสอบ)
+            if (segments.length > 0) {
+                return segments[segments.length - 1];
+            }
+            return 'mc001'; 
+        }
+
+        const folderName = getFolderName(); // เช่น 'mc001'
+        const expectedPassword = folderName.split('').reverse().join(''); // สลับเป็น '100cm'
+
+        // ฟังก์ชันตรวจสอบรหัสผ่าน
+        function verifyPassword() {
+            const userInput = document.getElementById('passwordInput').value.trim();
+            const errorMsg = document.getElementById('login-error');
+
+            // เนื่องจากกรณีตัวพิมพ์เล็ก/ใหญ่มีผล เราจึงแปลงให้เป็นพิมพ์เล็กทั้งหมดเพื่อป้องกันปัญหา
+            if (userInput.toLowerCase() === expectedPassword.toLowerCase()) {
+                // รหัสถูกต้อง -> ซ่อนหน้าล็อกอิน และแสดงเนื้อหาหลัก
+                document.getElementById('login-screen').style.display = 'none';
+                document.getElementById('main-content').style.display = 'block';
+                errorMsg.style.display = 'none';
+                
+                // เริ่มโหลดข้อมูลจาก data.json
+                loadData(folderName);
+            } else {
+                // รหัสผิด -> แสดงข้อความแจ้งเตือน
+                errorMsg.style.display = 'block';
+            }
+        }
+
+        // ฟังก์ชันโหลดข้อมูล (ปรับให้รับ parameter id)
+        function loadData(id) {
+            // สมมติว่าไฟล์ data.json อยู่ในโฟลเดอร์หลักหรือโฟลเดอร์เดียวกัน
+            // ถ้าเก็บไว้โฟลเดอร์หลักนอกสุดให้ใช้ '../data.json'
+            fetch('../data.json') 
+                .then(response => response.json())
+                .then(data => {
+                    // ทำให้ระบบค้นหาแบบไม่สนตัวพิมพ์เล็กใหญ่
+                    const targetData = data[id] || data[id.toUpperCase()];
+                    
+                    if (targetData) {
+                        document.getElementById('display-name').innerText = targetData.name;
+                        document.getElementById('display-fb-name').innerText = targetData.facebookName;
+                        document.getElementById('display-status').innerText = targetData.status;
+                        // โหลดข้อมูลอื่นๆ ตามโครงสร้าง json...
+                    } else {
+                        alert("ไม่พบข้อมูลของรหัสนี้ในฐานข้อมูล: " + id);
+                    }
+                })
+                .catch(error => console.error("Error loading JSON:", error));
+        }
+
+        // อนุญาตให้กด Enter เพื่อล็อกอินได้
+        document.getElementById("passwordInput").addEventListener("keypress", function(event) {
+            if (event.key === "Enter") {
+                event.preventDefault();
+                verifyPassword();
+            }
+        });
+    </script>
+</body>
+</html>

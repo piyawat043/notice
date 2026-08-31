@@ -1,0 +1,45 @@
+{
+  "mc001": {
+    "profileImage": "profile-mc001.png",
+    "name": "สมชาย นามสมมติ",
+    "facebookName": "Somchai Story",
+    "facebookLink": "https://www.facebook.com/somchai.story",
+    "career": "พ่อค้าออนไลน์",
+    "status": "ไม่มีส่วนได้เสีย",
+    "totalOffenses": 2,
+    "offenseList": [
+      {
+        "evidenceImage": "mc-001-01.png",
+        "date": "15 สิงหาคม 2569",
+        "message": "ไอ้โจร ไอ้เลว",
+        "location": "คอมเม้นในกลุ่มของโพสนาย...",
+        "linkStatus": "ถูกลบไปแล้ว"
+      },
+      {
+        "evidenceImage": "mc-001-02.png",
+        "date": "16 สิงหาคม 2569",
+        "message": "อย่าไปซื้อของร้านมัน หลอกลวง",
+        "location": "หน้าโปรไฟล์ส่วนตัวของสมชาย",
+        "linkStatus": "ยังคงอยู่"
+      }
+    ]
+  },
+  "mc002": {
+    "profileImage": "profile-mc002.png",
+    "name": "สมหญิง นามสมมติ",
+    "facebookName": "Ying Ying",
+    "facebookLink": "https://www.facebook.com/yingying",
+    "career": "พนักงานบริษัท",
+    "status": "อดีตลูกค้า",
+    "totalOffenses": 1,
+    "offenseList": [
+      {
+        "evidenceImage": "mc-002-01.png",
+        "date": "20 สิงหาคม 2569",
+        "message": "สินค้าแย่มาก บริการห่วยแตก",
+        "location": "เพจเมกเกอร์ คัสต้อม",
+        "linkStatus": "ยังคงอยู่"
+      }
+    ]
+  }
+}
